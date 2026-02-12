@@ -1,16 +1,33 @@
-# Server Performance Stats
 
-This project is a CLI tool designed to provide a quick and comprehensive overview of server health. It was developed following the [Server Stats](https://roadmap.sh/projects/server-stats) project from **roadmap.sh**.
+   #  Server Performance Stats
 
-## Features
+This repository contains a robust Bash script designed to provide a comprehensive, real-time overview of a Linux server's health and performance. This project was built following the requirements of the [Server Stats](https://roadmap.sh/projects/server-stats) project on **roadmap.sh**.
 
-The script extracts and formats the following critical system metrics:
-  CPU Usage**: Total percentage of CPU currently in use.
-  Memory Stats**: Detailed Used vs. Free RAM with percentage calculation.
-  Disk Stats**: Storage utilization for the root partition.
-  Process Analysis**: Lists the Top 5 processes by both CPU and Memory consumption.
-  Security & System**: Displays OS version, uptime, load average, and failed login attempts.
+##  Features
 
+The script automates the collection and formatting of the following critical system metrics:
+
+* **CPU Utilization**: Calculates total CPU usage percentage.
+* **Memory Management**: Displays total, used, and free RAM, including the percentage of utilization.
+* **Disk Usage**: Shows used vs. free storage space on the root partition.
+* **Process Analysis**: 
+    * Top 5 processes by **CPU consumption**.
+    * Top 5 processes by **Memory consumption**.
+* **System Metadata (Bonus)**: 
+    * Operating System version.
+    * System Uptime and Load Average.
+    * Number of currently logged-in users.
+    * Count of failed login attempts for security auditing.
+
+##  Prerequisites
+
+To run this script correctly, ensure your environment has:
+
+1. **Linux OS**: (Tested on Ubuntu Server).
+2. **Standard Utilities**: `top`, `ps`, `df`, `free`, and `grep`.
+3. **The `bc` Package**: Required for floating-point calculations (percentages).
+   ```bash
+   sudo apt update && sudo apt install bc -y
 
 ## How to Use
 
@@ -22,13 +39,3 @@ The script extracts and formats the following critical system metrics:
 ## Run the script:
 
     ./server-stats.sh
-
-##  Prerequisites
-
-To run this script correctly, ensure your environment has:
-
- Linux OS**: (Tested on Ubuntu Server).
- Standard Utilities**: `top`, `ps`, `df`, `free`, and `grep`.
- The `bc` Package**: Required for floating-point calculations (percentages).
-   
-   sudo apt update && sudo apt install bc -y
